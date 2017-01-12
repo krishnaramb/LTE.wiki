@@ -1,15 +1,15 @@
 I have developed a Script in Python for calculating EARFCNs for any LTE Band and Bandwidth for both non-contiguous (non-srx) and contiguous(srx) combos. The purpose of developing this script is to avoid humanoid errors and save time  while finding any number of  EARFCN for any Band\Bandwidth  with SRX or non-SRX combos.  The script ensures that each EARFCN so calculated will not exceed the lower and upper frequency range for that particular band and also do not interfere with inta-band neighbor EARFCN if any. The script works for all the FDD and TDD LTE bands so far. Please let me know if you have any questions or if any enhancement is needed. I have summarized the steps below on how to provide the input parameter and run the script.
 
 How to give Band and Bandwidth info and run the script?
-Ø  It consists of EARFCN_Calculator_SRX_Non_SRX.py  and config.ini files
-Ø  The config.ini file consists of [NonSRX] and [SRX] heading followed by band/bandwidth pair values for each
-Ø  Band/Bandwith combos provided under [NonSRX] heading will be used to calculate non-contiguous EARFCNs
-Ø  Band/Bandwith combos provided under [SRX] heading will be used to calculate contiguous EARFCNs
-Ø  Provide the  Lte Band in the Band row and list of Bandwidths in the Bandwidth row
-Ø  The input parameters are scalable: Depending upon the required  number of Band/Bandwidth combos, rows for Band and corresponding Bandwidth could be added or removed from the config.ini file
-Ø  Requirement: Python 2.7.6 or later is required for running the script
-Ø  Put the config.ini file and  the script EARFCN_Calculator_SRX_Non_SRX.py in the same folder and simply run the script EARFCN_Calculator_SRX_Non_SRX.py from the command prompt 
-Ø  Location of scripts can be found here.
+* Ø  It consists of EARFCN_Calculator_SRX_Non_SRX.py  and config.ini files
+* Ø  The config.ini file consists of [NonSRX] and [SRX] heading followed by band/bandwidth pair values for each
+* Ø  Band/Bandwith combos provided under [NonSRX] heading will be used to calculate non-contiguous EARFCNs
+* Ø  Band/Bandwith combos provided under [SRX] heading will be used to calculate contiguous EARFCNs
+* Ø  Provide the  Lte Band in the Band row and list of Bandwidths in the Bandwidth row
+* Ø  The input parameters are scalable: Depending upon the required  number of Band/Bandwidth combos, rows for Band and corresponding Bandwidth could be added or removed from the config.ini file
+* Ø  Requirement: Python 2.7.6 or later is required for running the script
+* Ø  Put the config.ini file and  the script EARFCN_Calculator_SRX_Non_SRX.py in the same folder and simply run the script EARFCN_Calculator_SRX_Non_SRX.py from the command prompt 
+* Ø  Location of scripts can be found here.
 
 
 Below shown are the sample input and output snippets
