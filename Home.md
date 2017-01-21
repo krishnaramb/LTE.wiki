@@ -1,2 +1,2 @@
-###Wellcome to the Lte Wiki !!!
+###Welcome to the Lte Wiki !!!
 In this wiki, I will be posting on the tools that I have developed for lte log analysis or test case formation. Furthermore, I will continue posting on the items that I have studied in simple and easy to understand way.
