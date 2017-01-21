@@ -10,10 +10,10 @@
 
 
 ##Automatic calculation if EARFCNs(SRX or non-SRX) for LTE cells
-I have developed a Script in Python for calculating EARFCNs for any LTE Band and Bandwidth for both non-contiguous (non-srx) and contiguous(srx) combos. The purpose of developing this script is to avoid humanoid errors and save time  while finding any number of  EARFCN for any Band\Bandwidth  with SRX or non-SRX combos.  The script ensures that each EARFCN so calculated will not exceed the lower and upper frequency range for that particular band and also do not interfere with inta-band neighbor EARFCN if any. The script works for all the FDD and TDD LTE bands so far. Please let me know if you have any questions or if any enhancement is needed. I have summarized the steps below on how to provide the input parameter and run the script.
+I have developed a Script in Python for calculating EARFCNs for any LTE Band and Bandwidth for both non-contiguous (non-srx) and contiguous(srx) combos. The purpose of developing this script is to avoid humanoid errors and save time  while finding any number of  EARFCN for any Band\Bandwidth  with SRX or non-SRX combos.  The script ensures that each EARFCN so calculated will not exceed the lower and upper frequency range for that particular band and also do not interfere with inta-band neighbor EARFCN if any. The script works for all the FDD and TDD LTE bands so far. 
 
 ##How to give Band and Bandwidth info and run the script?
-*  It consists of EARFCN_Calculator_SRX_Non_SRX.py  and config.ini files
+*  It consists of **[EARFCN_Calculator_SRX_Non_SRX.py]**(https://github.com/krishnaramb/LTE/blob/master/EARFCN_Calculator_SRX_Non_SRX.py)  and **[config.ini]**(https://github.com/krishnaramb/LTE/blob/master/config.ini) files
 *  The config.ini file consists of [NonSRX] and [SRX] heading followed by band/bandwidth pair values for each
 *  Band/Bandwith combos provided under [NonSRX] heading will be used to calculate non-contiguous EARFCNs
 *  Band/Bandwith combos provided under [SRX] heading will be used to calculate contiguous EARFCNs
