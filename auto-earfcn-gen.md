@@ -21,7 +21,7 @@ I have developed a Script in Python for calculating EARFCNs for any LTE Band and
 *  The input parameters are scalable: Depending upon the required  number of Band/Bandwidth combos, rows for Band and corresponding Bandwidth could be added or removed from the config.ini file
 *  Requirement: Python 2.7.6 or later is required for running the script
 *  Put the config.ini file and  the script EARFCN_Calculator_SRX_Non_SRX.py in the same folder and simply run the script EARFCN_Calculator_SRX_Non_SRX.py from the command prompt 
-*  Location of scripts can be found here.
+
 
 
 ###Sample Input
