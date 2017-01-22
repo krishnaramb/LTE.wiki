@@ -25,7 +25,7 @@ I have developed a Script in Python for calculating EARFCNs for any LTE Band and
 
 
 ###Sample Input
-
+[[images/earfcn_1.png]]
 
 ###Sample Output
 
