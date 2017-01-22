@@ -1,8 +1,8 @@
 ###Contents
 * [EARFCNs for SRX and non-SRX combos](#automatic-calculation-if-earfcnssrx-or-non-srx-for-lte-cells)
 * [Giving band/bandwidth info](#how-to-give-band-and-bandwidth-info-and-run-the-script)
-* [sample input]
-* [sample output]
+* [sample input](#sample-input)
+* [sample output](#sample-output)
 
 
 
@@ -28,6 +28,6 @@ I have developed a Script in Python for calculating EARFCNs for any LTE Band and
 [[images/earfcn_1.png]]
 
 ###Sample Output
-
+[[images/earfcn_2.png]]
 
 
