@@ -1,18 +1,16 @@
 ## RRC
 * RRC Idle
 * RRC Connected
+* Acquisition of an SI message
 
 ##Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
 and NAS messages. There are three types of SRBs defined.
 
-* SRB0
-SRB0 is for RRC messages using the CCCH logical channel;
-* SRB1
-SRB1 is for RRC messages (which may include a piggybacked NAS message) as well as for NAS messages
+* SRB0 is for RRC messages using the CCCH logical channel;
+* SRB1 is for RRC messages (which may include a piggybacked NAS message) as well as for NAS messages
 prior to the establishment of SRB2, all using DCCH logical channel;
-* SRB2
-SRB2 is for RRC messages which include logged measurement information as well as for NAS messages, all
+* SRB2 is for RRC messages which include logged measurement information as well as for NAS messages, all
 using DCCH logical channel. SRB2 has a lower-priority than SRB1 and is always configured by E-UTRAN after
 security activation.
 
@@ -70,3 +68,14 @@ The RRC protocol includes the following main functions:
 	allocation of a priority and a prioritised bit rate (PBR) for each RB;
 	
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.**
+
+### Acquisition of an SI message
+
+When acquiring an SI message, the UE shall:
+
+1.  determine the start of the SI-window for the concerned SI message as follows:
+2.  for the concerned SI message, determine the number n which corresponds to the order of entry in the list of
+SI messages configured by schedulingInfoList in SystemInformationBlockType1;
+3.  determine the integer value x = (n – 1)*w, where w is the si-WindowLength;
+4.  the SI-window starts at the subframe #a, where a = x mod 10, in the radio frame for which SFN mod T =
+FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
