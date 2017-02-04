@@ -18,12 +18,14 @@
 
 **Q. How the UE identity is signalled during the rrc connection setup procedure?** :boom:
 
-The UE identity is signalled using SAE temporary mobile subscriber indentity (S-TMSI) if it is registerd with the tracking area to which the currnet cell belongs, otherwise a UE selects a random number from range  `0` to $2^{40}-1$ \alpha
-
-hhhhhh
+The UE identity is signalled using SAE temporary mobile subscriber indentity (S-TMSI) if it is registerd with the tracking area to which the currnet cell belongs, otherwise a UE selects a random number from range  `0` to $2^{40}-1$
 
 :exclamation:The establishment cause within the RRC connection request is determined by the **NAS procedure** for which the connection is being established.:punch:
 ![rrc est casue](images/3_rrc_est_cause.PNG)
+
+:eyes: The UE starts the T300 timer after transmissting the RRC connection request msg. The value of T300 is boradcasted in the SIB2.  Note that :wave: unlike UMTS lte doesn't have N300 timer to manage retransmission of the RRC connection request message. So RRC layaer sneds the RRC Connection Request message only once per establishment procedure.
+* HARQ   retransmission from the MAC layer can be used to improve the reliablity of tranferring the RRC Connection Request and RRC Connection Setup Mesages. :facepunch:
+
 
 ## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
