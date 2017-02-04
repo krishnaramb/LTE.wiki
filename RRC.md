@@ -56,7 +56,7 @@ provided in TS 36.323 [8]. The services provided by Radio Link Control layer (e.
 provided in TS 36.321 [6]. The services provided by physical layer (e.g. the transport channels) are specified in TS
 36.302 [3].
 
-###Functions
+### Functions
 The RRC protocol includes the following main functions:
 * Broadcast of system information:
 	* Including NAS common information;
@@ -90,4 +90,4 @@ FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
 
 ### Connection Control
 
-* _The motivation of RRC connection establishment is to establish the SRB1 and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0._ Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in** SRB0.**
+* _The motivation of RRC connection establishment is to establish the SRB1 and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0._ Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in ** SRB0.**
