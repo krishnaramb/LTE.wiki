@@ -91,4 +91,5 @@ FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
 
 * _The motivation of RRC connection establishment is to establish the SRB1 and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0._ Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in** SRB0.**
 
+[[images/1_rrc_connection_establishment.PNG]]
 ---
