@@ -78,7 +78,7 @@ The RRC protocol includes the following main functions:
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.** :clap:
 
 ### Acquisition of an SI
-![](images/1_rrc_connection_establishment.PNG "budhathoki")
+![alt text](images/1_rrc_connection_establishment.PNG "budhathoki")
 *RRC connection*
 
 
