@@ -4,7 +4,15 @@
 * [Acquisition of an SI message](#acquisition-of-an-SI-message)
 * [Connection Control](#connection-control)
 
-##Signalling radio bearers
+## RRC Connection establishment
+- RRC connection establishment is used to make the transition from RRC Idle to connected mode.
+- _**UE must make the transition to RRC Connected mode before transferring any application data, or completing any signalling procedure**_
+- RRC connection establishment procedure is always initiated by UE but triggered by UE or network
+- UE triggers the rrc connection establishment procedure if the end user starts any application data or UE moves into a new tracking area and has to complete the **Tracking area update procedure**
+- Note that the initial Non-Access Stratum(NAS) message is transfered as part of the RRC connection establishment procedure
+-
+
+## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
 and NAS messages. There are three types of SRBs defined.
 
