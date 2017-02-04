@@ -77,11 +77,9 @@ The RRC protocol includes the following main functions:
 
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.**
 
-### Acquisition of an SI message
+### Acquisition of an SI
+![krishna ram budhathoki](images/1_rrc_connection_establishment.PNG)
 When acquiring an SI message, the UE shall:
-
-![RRC Connecction establishment](/images/2017/02/1_rrc_connection_establishment.PNG)
-![earfcn](images/earfcn_2.png)
 1.  determine the start of the SI-window for the concerned SI message as follows:
 2.  for the concerned SI message, determine the number n which corresponds to the order of entry in the list of
 SI messages configured by schedulingInfoList in SystemInformationBlockType1;
@@ -92,6 +90,3 @@ FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
 ### Connection Control
 
 * _The motivation of RRC connection establishment is to establish the SRB1 and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0._ Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in** SRB0.**
-
-[[images/1_rrc_connection_establishment.PNG]]
----
