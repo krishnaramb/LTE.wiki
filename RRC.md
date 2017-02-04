@@ -1,7 +1,8 @@
 ## RRC
-* RRC Idle
-* RRC Connected
-* Acquisition of an SI message
+* [RRC Idle](#rrc-idle)
+* [RRC Connected](#rrc-connected)
+* [Acquisition of an SI message](#acquisition-of-an-SI-message)
+* [Connection Control](#Connection-Control)
 
 ##Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
@@ -70,7 +71,6 @@ The RRC protocol includes the following main functions:
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.**
 
 ### Acquisition of an SI message
-
 When acquiring an SI message, the UE shall:
 
 1.  determine the start of the SI-window for the concerned SI message as follows:
@@ -79,3 +79,8 @@ SI messages configured by schedulingInfoList in SystemInformationBlockType1;
 3.  determine the integer value x = (n – 1)*w, where w is the si-WindowLength;
 4.  the SI-window starts at the subframe #a, where a = x mod 10, in the radio frame for which SFN mod T =
 FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
+
+###Connection Control
+
+* The motivation of RRC connection establishment is to establish the **SRB1** and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0. Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in SRB0. 
+
