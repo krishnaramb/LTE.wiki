@@ -10,6 +10,7 @@
 - RRC connection establishment procedure is always initiated by UE but triggered by UE or network
 - UE triggers the rrc connection establishment procedure if the end user starts any application data or UE moves into a new tracking area and has to complete the **Tracking area update procedure**
 - Note that the initial Non-Access Stratum(NAS) message is transfered as part of the RRC connection establishment procedure.
+![rrc connection](images/1_rrc_connection_establishment.PNG)
 
 ## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
@@ -78,32 +79,6 @@ The RRC protocol includes the following main functions:
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.** :clap:
 
 ### Acquisition of an SI
-![alt text](images/1_rrc_connection_establishment.PNG "budhathoki")
-*RRC connection*
-
-
-<p>
-    <img src="images/1_rrc_connection_establishment.PNG" alt>
-</p>
-<p>
-    <em>Krishna ram budhathoki</em>
-</p>
-
-
-<p align="center">
-  <b>Some Links:</b><br>
-  <a href="#">Link 1</a> |
-  <a href="#">Link 2</a> |
-  <a href="#">Link 3</a>
-  <br><br>
-  <img src="http://s.4cdn.org/image/title/105.gif">
-</p>
-
-
-
-
-
-
 
 When acquiring an SI message, the UE shall:
 1.  determine the start of the SI-window for the concerned SI message as follows:
@@ -114,7 +89,5 @@ SI messages configured by schedulingInfoList in SystemInformationBlockType1;
 FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
 
 ### Connection Control
-Fig is shwon in [![kris](images/earfcn_1.png)
-]
 
 * _The motivation of RRC connection establishment is to establish the SRB1 and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0._ Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in** SRB0.**
