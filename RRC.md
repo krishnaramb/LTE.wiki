@@ -2,7 +2,7 @@
 * [RRC Idle](#rrc-idle)
 * [RRC Connected](#rrc-connected)
 * [Acquisition of an SI message](#acquisition-of-an-SI-message)
-* [Connection Control](#Connection-Control)
+* [Connection Control](#connection-control)
 
 ##Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
