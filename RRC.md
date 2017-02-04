@@ -12,6 +12,13 @@
 - Note that the initial Non-Access Stratum(NAS) message is transfered as part of the RRC connection establishment procedure.
 ![rrc connection](images/1_rrc_connection_establishment.PNG)
 
+* The RRC connection request is sent as part of the Random Access Porcedure. It is transfered using SRB0 on the common control channel (CCCH) because neither SRB1 nor a Dedicated Control channel (DCCH) have been setup at this point.
+* The content of RRC connection request is as shown below:
+![rrc_connection_request](images/2_contents_RRC_connection_req.PNG)
+
+**Q. How the UE identity is signalled during the rrc connection setup procedure?** :boom:
+
+The UE identity is signalled using SAE temporary mobile subscriber indentity (S-TMSI) if it is registerd with the tracking area to which the currnet cell belongs, otherwise a UE selects a random number from range  `0` to $2^{40}-1$ \alpha  
 ## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
 and NAS messages. There are three types of SRBs defined.
