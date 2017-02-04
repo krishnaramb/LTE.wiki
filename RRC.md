@@ -75,11 +75,11 @@ The RRC protocol includes the following main functions:
 	information for DL and UL, assignment/ modification of parameters for UL rate control in the UE, i.e.
 	allocation of a priority and a prioritised bit rate (PBR) for each RB;
 
-**NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.**
+**NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.** :clap:
 
 ### Acquisition of an SI
 ![krishna ram budhathoki](images/1_rrc_connection_establishment.PNG)
-
+*RRC connection*
 
 
 <p>
@@ -88,6 +88,22 @@ The RRC protocol includes the following main functions:
 <p>
     <em>Krishna ram budhathoki</em>
 </p>
+
+
+<p align="center">
+  <b>Some Links:</b><br>
+  <a href="#">Link 1</a> |
+  <a href="#">Link 2</a> |
+  <a href="#">Link 3</a>
+  <br><br>
+  <img src="http://s.4cdn.org/image/title/105.gif">
+</p>
+
+
+
+
+
+
 
 When acquiring an SI message, the UE shall:
 1.  determine the start of the SI-window for the concerned SI message as follows:
