@@ -67,7 +67,7 @@ The RRC protocol includes the following main functions:
 	* **QoS** control including assignment/ modification of semi-persistent scheduling (SPS) configuration
 	information for DL and UL, assignment/ modification of parameters for UL rate control in the UE, i.e.
 	allocation of a priority and a prioritised bit rate (PBR) for each RB;
-	
+
 **NOTE: Random access is specified entirely in the MAC including initial transmission power estimation.**
 
 ### Acquisition of an SI message
@@ -80,7 +80,6 @@ SI messages configured by schedulingInfoList in SystemInformationBlockType1;
 4.  the SI-window starts at the subframe #a, where a = x mod 10, in the radio frame for which SFN mod T =
 FLOOR(x/10), where T is the si-Periodicity of the concerned SI message;
 
-###Connection Control
+### Connection Control
 
-* The motivation of RRC connection establishment is to establish the **SRB1** and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0. Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in SRB0. 
-
+* The motivation of RRC connection establishment is to establish the **SRB1** and allows subsequent signaling to use the Dedicated Control Channel (DCCH) rather than the common control channel (CCCH) used by SRB0. Note that after "RRC Connection Setup Complete", SRB1 would be established, and all the RRC procedures before it, like rrc connection request, setup; all these happens in** SRB0.**
