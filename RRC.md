@@ -26,6 +26,13 @@ The UE identity is signalled using SAE temporary mobile subscriber indentity (S-
 :eyes: The UE starts the T300 timer after transmissting the RRC connection request msg. The value of T300 is boradcasted in the SIB2.  Note that :wave: unlike UMTS lte doesn't have N300 timer to manage retransmission of the RRC connection request message. So RRC layaer sneds the RRC Connection Request message only once per establishment procedure.
 * HARQ   retransmission from the MAC layer can be used to improve the reliablity of tranferring the RRC Connection Request and RRC Connection Setup Mesages. :facepunch:
 
+**Q. what happens randon access contention doesn't occur during RRC connection setup request? :boom:**
+
+UE proceeds to wait for the RRC connection setup msg from the network.  The UE has successfully completed the random access procedure so has been allocated a **C-RNTI (signalled witin random access response msg)**. Now UE monitors the PDCCH for a downlink allocation addressed to its C-RNTI. The PDCCH specifies the set of PDSCH resource blocks used to transfer the RRC connection setup msssage. The RRC connection setup message is transferred using SRB0 on the CCCH.
+
+**Q. Describe how and when  SRB1 is configured? When would SRB2 configured? :question:**
+
+The RRC Connection Setup message contains configuration information for SRB 1. This allows subsequent signalling to use the DCCH logical channel. **_SRB 2 is always configured after security activation so the RRC Connection Setup message does not include any information regarding SRB 2_**:punch:. The eNode B can instruct the UE to apply a default configuration for SRB 1, or it can instruct the UE to apply a specific configuration.  ![srb1 config](images/4_default_config_srb1.PNG)
 
 ## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
