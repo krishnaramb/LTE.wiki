@@ -81,7 +81,7 @@ The RRC protocol includes the following main functions:
 When acquiring an SI message, the UE shall:
 
 ![RRC Connecction establishment](/images/2017/02/1_rrc_connection_establishment.PNG)
-
+![earfcn](images/earfcn_2.png)
 1.  determine the start of the SI-window for the concerned SI message as follows:
 2.  for the concerned SI message, determine the number n which corresponds to the order of entry in the list of
 SI messages configured by schedulingInfoList in SystemInformationBlockType1;
