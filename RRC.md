@@ -30,10 +30,149 @@ The UE identity is signalled using SAE temporary mobile subscriber indentity (S-
 
 UE proceeds to wait for the RRC connection setup msg from the network.  The UE has successfully completed the random access procedure so has been allocated a **C-RNTI (signalled witin random access response msg)**. Now UE monitors the PDCCH for a downlink allocation addressed to its C-RNTI. The PDCCH specifies the set of PDSCH resource blocks used to transfer the RRC connection setup msssage. The RRC connection setup message is transferred using SRB0 on the CCCH.
 
-**Q. Describe how and when  SRB1 is configured? When would SRB2 configured? :question:**
+**Q. Describe how and when  SRB1 is configured? When would SRB2 be configured? :question:**
 
 The RRC Connection Setup message contains configuration information for SRB 1. This allows subsequent signalling to use the DCCH logical channel. **_SRB 2 is always configured after security activation so the RRC Connection Setup message does not include any information regarding SRB 2_**:punch:. The eNode B can instruct the UE to apply a default configuration for SRB 1, or it can instruct the UE to apply a specific configuration.  ![srb1 config](images/4_default_config_srb1.PNG)
+SRB2 has lower-priority than SRB1. i.e. a value of 3 represents lower-priority than a value of 1.  **Note that both SRB1 and SRB2 always use acknowledged mode RLC**. :thumbsup:
 
+**Q. what does the RRC connection setup msg define?:boom:**
+
+Apart from the information required for seting up SRB1, it also defines configuration information for the PDSCH, PUCCH, and PUSCH physical channels. It also includes the information for uplink power control, CQI reporting, the sounding reference signal, antenna configuration and scheduling request.
+
+After receiving an RRC Connection Setup msg, the UE stops the T300 timer and makes the transition to RRC Connected state. The content of RRC connection setup complete is as shown.
+![rrc_connection_setup complete](images/5_rrc_conn_setup_complete.PNG).
+
+- The Transaction Identifier, combined with the message type, identifies the RRC procedure with the UE
+- The Selected PLMN Identity defines a pointer to a PLMN listed within SIB1, i.e. UE select the PLMN to which they want to connect
+when a cell belongs to more than a single PLMN
+- The Registered MME information is optional, and is included when available. It becomes available after a UE has registered with an
+MME. The MME is identified by its Globally Unique MME Identity (GUMMEI) which is a concatenation of the PLMN identity,
+MME Group Identity (MMEGI) and MME Code (MMEC). The MMEC identifies the MME within its group
+-  The UE also includes its initial Non-Access Stratum (NAS) message within the RRC Connection Setup Complete message. NAS
+messages are specified within 3GPP TS 24.301. As indicated within Table 284, the NAS message could be an Attach, Detach,
+Tracking Area Update, Service Request or Extended Service Request message
+-  The Globally Unique MME Identity (GUMMEI) Type information was added within the release 10 version of the specifications. This
+can be signalled using values of ‘native’ or ‘mapped’. The ‘native’ value indicates that the GUMMEI has been assigned by the
+Evolved Packet Core (EPC), whereas the ‘mapped’ value indicates that the GUMMEI has been derived from 2G/3G identifiers. This
+information can impact the selection of an MME for the UE
+- The eNode B extracts the NAS message from the RRC Connection Setup Complete message and forwards it to an MME using the S1
+Application Protocol (S1-AP) Initial UE Message. Forwarding this message does not form part of the RRC establishment procedure
+but is described within this section for completeness
+
+
+Lets see this in the following log snippets:
+
+```
+LTE RRC OTA Packet  --  UL_CCCH / RRCConnectionRequest
+Pkt Version = 15
+RRC Release Number.Major.minor = 13.2.1
+Radio Bearer ID = 0, Physical Cell ID = 100
+Freq = 37850
+SysFrameNum = N/A, SubFrameNum = 0
+PDU Number = UL_CCCH Message,    Msg Length = 6
+SIB Mask in SI =  0x00
+
+Interpreted PDU:
+
+value UL-CCCH-Message ::=
+{
+  message c1 : rrcConnectionRequest :
+      {
+        criticalExtensions rrcConnectionRequest-r8 :
+          {
+            ue-Identity randomValue : '11100000 11001110 10110110 11111011 01111111'B,
+            establishmentCause mo-Signalling,
+            spare '0'B
+          }
+      }
+}
+```
+
+```
+LTE RRC OTA Packet  --  DL_CCCH / RRCConnectionSetup
+Pkt Version = 15
+RRC Release Number.Major.minor = 13.2.1
+Radio Bearer ID = 0, Physical Cell ID = 100
+Freq = 37850
+SysFrameNum = 10, SubFrameNum = 9
+PDU Number = DL_CCCH Message,    Msg Length = 17
+SIB Mask in SI =  0x00
+
+Interpreted PDU:
+
+value DL-CCCH-Message ::=
+{
+  message c1 : rrcConnectionSetup :
+      {
+        rrc-TransactionIdentifier 0,
+        criticalExtensions c1 : rrcConnectionSetup-r8 :
+            {
+              radioResourceConfigDedicated
+              {
+                srb-ToAddModList
+                {
+                  {
+                    srb-Identity 1,
+                    rlc-Config defaultValue : NULL,
+                    logicalChannelConfig defaultValue : NULL
+                  }
+                },
+                mac-MainConfig explicitValue :
+                  {
+                    ul-SCH-Config
+                    {
+                      maxHARQ-Tx n10,
+                      periodicBSR-Timer infinity,
+                      retxBSR-Timer sf2560,
+                      ttiBundling FALSE
+                    },
+                    timeAlignmentTimerDedicated infinity
+                  },
+                physicalConfigDedicated
+                {
+                  pdsch-ConfigDedicated
+                  {
+                    p-a dB-3
+                  },
+                  pucch-ConfigDedicated
+                  {
+                    ackNackRepetition release : NULL,
+                    tdd-AckNackFeedbackMode bundling
+                  },
+                  pusch-ConfigDedicated
+                  {
+                    betaOffset-ACK-Index 9,
+                    betaOffset-RI-Index 6,
+                    betaOffset-CQI-Index 6
+                  },
+                  uplinkPowerControlDedicated
+                  {
+                    p0-UE-PUSCH 0,
+                    deltaMCS-Enabled en0,
+                    accumulationEnabled TRUE,
+                    p0-UE-PUCCH 0,
+                    pSRS-Offset 3,
+                    filterCoefficient fc5
+                  },
+                  antennaInfo explicitValue :
+                    {
+                      transmissionMode tm3,
+                      codebookSubsetRestriction n2TxAntenna-tm3 : '11'B,
+                      ue-TransmitAntennaSelection release : NULL
+                    },
+                  schedulingRequestConfig setup :
+                    {
+                      sr-PUCCH-ResourceIndex 41,
+                      sr-ConfigIndex 7,
+                      dsr-TransMax n32
+                    }
+                }
+              }
+            }
+      }
+}
+
+```
 ## Signalling radio bearers
 "Signalling Radio Bearers" (SRBs) are defined as Radio Bearers (RB) that are used only for the transmission of RRC
 and NAS messages. There are three types of SRBs defined.
