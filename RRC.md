@@ -26,7 +26,7 @@ The UE identity is signalled using SAE temporary mobile subscriber indentity (S-
 :eyes: The UE starts the T300 timer after transmissting the RRC connection request msg. The value of T300 is boradcasted in the SIB2.  Note that :wave: unlike UMTS lte doesn't have N300 timer to manage retransmission of the RRC connection request message. So RRC layaer sneds the RRC Connection Request message only once per establishment procedure.
 * HARQ   retransmission from the MAC layer can be used to improve the reliablity of tranferring the RRC Connection Request and RRC Connection Setup Mesages. :facepunch:
 
-**Q. what happens randon access contention doesn't occur during RRC connection setup request? :boom:**
+**Q. what happens if random access contention doesn't occur during RRC connection setup request? :boom:**
 
 UE proceeds to wait for the RRC connection setup msg from the network.  The UE has successfully completed the random access procedure so has been allocated a **C-RNTI (signalled witin random access response msg)**. Now UE monitors the PDCCH for a downlink allocation addressed to its C-RNTI. The PDCCH specifies the set of PDSCH resource blocks used to transfer the RRC connection setup msssage. The RRC connection setup message is transferred using SRB0 on the CCCH.
 
