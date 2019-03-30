@@ -43,5 +43,30 @@ as described in TS 33.102 [4], and sends it to the ME, then the ME shall ignore 
 Kc on USIM or in ME.
 * If the verification fails, the USIM indicates to the ME the reason for failure and in the case of a
 synchronisation failure passes the AUTS parameter (see TS 33.102 [4]).
-* An ME accessing E-UTRAN shall check during authentication that the "separation bit" in the AMF field of AUTN is
+* An ME accessing E-UTRAN shall check during authentication that the **"separation bit"** in the AMF field of AUTN is
 set to 1. The "separation bit" is bit 0 of the AMF field of AUTN.
+* UE shall respond with User authentication response message including RES in case of successful AUTN verification
+and successful AMF verification as described above.
+*  In this case the ME shall compute KASME from CK, IK, and
+serving network's identity (SN id) using the KDF as specified in Annex A.
+* SN id binding implicitly authenticates the
+serving network's identity when the derived keys from KASME are successfully used
+
+* Otherwise UE shall send an authentication failure message with a CAUSE value indicating the reason for failure.
+* In case of a synchronisation failure of AUTN (as described in TS 33.102 [4]), the UE also includes AUTS that was
+provided by the USIM.
+* Upon receipt of an authentication failure message, the MME may initiate further identity
+requests and authentications towards the UE. (see TS 24.301 [9]).
+
+* The MME checks that the RES equals XRES. If so the authentication is successful. If not, depending on type of identity
+used by the UE in the initial NAS message, the MME may initiate further identity requests or send an authentication
+reject message towards the UE (see TS 24.301 [9]).
+
+* The following keys are shared between UE and HSS during EPS AKA procedure.
+  - **K** is the permanent key stored on the USIM on a UICC and in the Authentication Centre AuC.
+  - **CK, IK** is the pair of keys derived in the AuC and on the USIM during an AKA run. CK, IK shall be handled
+differently depending on whether they are used in an EPS security context or a legacy security context, as
+described in subclause 6.1.2.
+
+* As a result of the authentication and key agreement, an intermediate key KASME shall be shared between UE and MME
+i.e. the ASME for EPS.
