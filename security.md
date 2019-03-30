@@ -70,3 +70,4 @@ described in subclause 6.1.2.
 
 * As a result of the authentication and key agreement, an intermediate key KASME shall be shared between UE and MME
 i.e. the ASME for EPS.
+![auth success](images/auth_succ.JPG)
