@@ -17,5 +17,8 @@ defined for **NAS, RRC and UP ciphering:**
 ### Requirements for handling User plane data for the eNB
 * It is eNB's task to cipher and decipher user plane packets between the Uu reference point and the S1/X2 reference
 points
-- [ ] User plane data ciphering/deciphering shall take place inside the secure environment where the related keys are
+- [x] User plane data ciphering/deciphering shall take place inside the secure environment where the related keys are
 stored.
+- [x] The transport of user data over S1-U and X2-U shall be integrity, confidentially and replay-protected from
+unauthorized parties. If this is to be accomplished by cryptographic means, clause 12 shall be applied except for
+the Un interface between RN and DeNB.
