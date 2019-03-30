@@ -15,10 +15,33 @@ defined for **NAS, RRC and UP ciphering:**
 * **User plane packets between the eNB and the UE shall not be integrity protected on the Uu interface.**
 
 ### Requirements for handling User plane data for the eNB
-* It is eNB's task to cipher and decipher user plane packets between the Uu reference point and the S1/X2 reference
+- [x] It is eNB's task to cipher and decipher user plane packets between the Uu reference point and the S1/X2 reference
 points
 - [x] User plane data ciphering/deciphering shall take place inside the secure environment where the related keys are
 stored.
 - [x] The transport of user data over S1-U and X2-U shall be integrity, confidentially and replay-protected from
 unauthorized parties. If this is to be accomplished by cryptographic means, clause 12 shall be applied except for
 the Un interface between RN and DeNB.
+* NOTE: The use of cryptographic protection on S1-U and X2-U is an operator's decision. In case the eNB has been
+placed in a physically secured environment then the 'secure environment' may include other nodes and
+links beside the eNB.
+
+### Authentication and key agreement (AKA procedure)
+* EPS AKA is the authentication and key agreement procedure that shall be used over E-UTRAN
+* **EPS AKA shall produce keying material forming a basis for user plane (UP), RRC, and NAS ciphering keys as well as
+RRC and NAS integrity protection keys.**
+  - NOTE 2: Key derivation requirements of AS and NAS keys can be found in subclause 7.2.1.
+* The MME sends to the USIM via ME the random challenge RAND and an authentication token AUTN for network
+authentication from the selected authentication vector
+*  It also includes a KSIASME for the ME which will be used to
+identify the KASME (and further keys derived from the KASME) that results from the EPS AKA procedure.
+* At receipt of this message, the USIM shall verify the freshness of the authentication vector by checking whether AUTN
+can be accepted as described in TS 33.102[4]. If so, the USIM computes a response RES.
+* USIM shall compute CK and IK which are sent to the ME.
+*  If the USIM computes a Kc (i.e. GPRS Kc) from CK and IK using conversion function c3
+as described in TS 33.102 [4], and sends it to the ME, then the ME shall ignore such GPRS Kc and not store the GPRS
+Kc on USIM or in ME.
+* If the verification fails, the USIM indicates to the ME the reason for failure and in the case of a
+synchronisation failure passes the AUTS parameter (see TS 33.102 [4]).
+* An ME accessing E-UTRAN shall check during authentication that the "separation bit" in the AMF field of AUTN is
+set to 1. The "separation bit" is bit 0 of the AMF field of AUTN.
