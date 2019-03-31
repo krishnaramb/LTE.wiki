@@ -145,5 +145,30 @@ the TAU Request message initiated by UE during the TAU procedure (see clause 4.4
 _This key is derived by ME and MME from **KASME**_, as well as an identifier for the integrity algorithm using the
 KDF as specified in Annex A.
   - **KNASenc** is a key, which shall only be used for the protection of NAS traffic with a particular encryption
-algorithm. _This key is derived by ME and MME from **KASME_**, as well as an identifier for the encryption
+algorithm. _This key is derived by ME and MME from **KASME**_, as well as an identifier for the encryption
 algorithm using the KDF as specified in Annex A.
+
+
+* **Keys for UP traffic:** :punch: :fire: :cupid:
+  - **KUPenc** is a key, which shall only be used for the protection of UP traffic with a particular encryption algorithm.
+**This key is derived by ME and eNB from KeNB,** as well as an identifier for the encryption algorithm using the
+KDF as specified in Annex A.
+  - **KUPint** is a key, **which shall only be used for the protection of UP traffic between RN and DeNB with a
+particular integrity algorithm.** :punch: **This key is derived by RN and DeNB from KeNB**, as well as an identifier for the
+integrity algorithm using the KDF as specified in Annex A.
+
+* **Keys for RRC traffic:**
+  - **KRRCint** is a key, which shall only be used for the protection of RRC traffic with a particular integrity
+algorithm. **KRRCint is derived by ME and eNB from KeNB**, as well as an identifier for the integrity algorithm
+using the KDF as specified in Annex A.
+  - **KRRCenc** is a key, which shall only be used for the protection of RRC traffic with a particular encryption
+algorithm. **KRRCenc is derived by ME and eNB from KeNB** as well as an identifier for the encryption algorithm
+using the KDF as specified in Annex A
+
+
+* Intermediate keys:
+  - **NH** is a key derived by ME and MME to provide forward security as described in clause 7.2.8.
+  - **KeNB** is a key derived by ME and eNB when performing an horizontal or vertical key derivation as specified in
+clause 7.2.8 using a KDF as specified in Annex A.
+![identity_req](images/key_distribution.JPG)
+![identity_req](images/key_distribution_me.JPG)
