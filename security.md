@@ -134,4 +134,8 @@ the user identity cannot be retrieved.
 
 * If the MMEn receives a response indicating that the user could not be identified, it shall initiate the user
 identification procedure described in clause 6.1.3 during the Initial E-UTRAN Attach procedure, or it shall reject
-the TAU Request message initiated by UE during the TAU procedure (see clause 4.4.4.3 in TS24.301[9]). 
+the TAU Request message initiated by UE during the TAU procedure (see clause 4.4.4.3 in TS24.301[9]).
+
+###  Key hierarchy in E-UTRAN
+![key_hierarchy](images/key_hierarchy.JPG)
+* The key hierarchy (see Figure 6.2-1) includes following keys: KeNB, KNASint, KNASenc, KUPenc, KRRCint and KRRCenc
