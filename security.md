@@ -71,3 +71,67 @@ described in subclause 6.1.2.
 * As a result of the authentication and key agreement, an intermediate key KASME shall be shared between UE and MME
 i.e. the ASME for EPS.
 ![auth success](images/auth_succ.JPG)
+
+
+###  Distribution of authentication data from HSS to serving network
+* The purpose of this procedure is to provide the MME with one or more EPS authentication vectors **(RAND, AUTN,
+XRES, KASME)** :revolving_hearts: from the user's HE (HSS) to perform user authentication
+*  Each EPS authentication vector can be used to authenticate the UE
+* It is recommended that the MME fetch only one EPS authentication vector at a time as the need to perform
+AKA runs has been reduced in EPS through the use of a more elaborate key hierarchy.
+* In particular, service requests can be authenticated using a stored KASME without the need to perform AKA
+![auth Distribution](images/dis_auth_vector_he.JPG)
+
+* An EPS authentication vector is derived from the authentication vector defined in TS 33.102 [4] clause 6.3.2. To derive
+the key KASME in the HE, the KDF as specified in Annex A is used which shall contain following mandatory input
+parameters: **CK**, **IK** and **SN identity**.
+* **If the Network Type equals E-UTRAN then the "separation bit" in the AMF field of AUTN shall be set to 1 to indicate
+to the UE that the authentication vector is only usable for AKA in an EPS context**
+* **If the "separation bit" is set to 0, the vector is usable in a non-EPS context only (e.g. GSM, UMTS)**
+* **For authentication vectors with the "separation bit" set to 1, the secret keys CK and IK generated during AKA shall never leave the HSS.**
+* _**The MME invokes the procedures by requesting authentication vectors from the HE (Home environment).**_
+* The _authentication data request_ shall include the IMSI, the Serving Network identity i.e. MCC + MNC, and the
+Network Type (i.e. E-UTRAN).
+*  In the case of a synchronisation failure, the MME shall also include **RAND** and **AUTS**
+* In this case the HE checks the AUTS parameter before sending new authentication vectors to the MME (see TS 33.102
+[4]).
+* **Upon the receipt of the authentication data request from the MME, the HE may have pre-computed the required
+number of EPS authentication vectors and retrieve them from the HSS database or may compute them on demand**
+* The HE sends an authentication response back to the MME that contains the requested information. If multiple EPS
+authentication vectors had been requested then they are ordered based on their sequence numbers. The MME shall be
+aware of the order of the EPS authentication vectors and shall use that the EPS authentication vectors in order
+
+
+### User identification by a permanent identity
+* The user identification mechanism should be invoked by the serving network whenever the user cannot be identified by
+means of a **temporary identity (GUTI)**.
+* In particular, it should be used when the serving network cannot retrieve the IMSI based on the GUTI by which the user identifies itself on the radio pat
+* The mechanism described in figure 6.1.3-1 allows the identification of a user on the radio path by means of the
+permanent subscriber identity (IMSI).
+![identity_req](images/dis_auth_vector_he.JPG)
+* The mechanism is initiated by the MME that requests the user to send its permanent identity. The user's response
+contains the IMSI in **cleartext**. **This represents a breach in the provision of user identity confidentiality.**
+
+### Distribution of IMSI and authentication data within one serving network domain
+* The purpose of this procedure is to provide a newly visited MME with authentication data from a previously visited
+MME within the same serving network domain.
+![identity_req](images/dis_auth_vector_he.JPG)
+* The procedure shall be invoked by the newly visited MMEn after the receipt of a Tracking Area update request from the
+user wherein the user is identified by means of a temporary user identity GUTIo and the Tracking area identity TAIo
+under the jurisdiction of a previously visited MMEo that belongs to the same serving network domain as the newly
+visited MMEn
+* The protocol steps are as follows:
+  - The MMEn sends a message to the MMEo, this message contains GUTIo and the received TAU message.
+  - The MMEo searches the user data in the database and checks the integrity protection on the TAU message.
+ If the user is found and the integrity check succeeds, the MMEo shall send a response back that:
+    - shall include the IMSI,
+    - may include a number of unused EPS-authentication vectors ordered on a first-in / first-out basis, and
+    - may include any EPS security contexts it holds
+ The MMEo subsequently deletes the EPS-authentication vectors and any EPS security contexts which have been
+sent.
+   - If the user cannot be identified or the integrity check fails, then the MMEo shall send a response indicating that
+the user identity cannot be retrieved.
+
+* If the MMEn receives a response indicating that the user could not be identified, it shall initiate the user
+identification procedure described in clause 6.1.3 during the Initial E-UTRAN Attach procedure, or it shall reject
+the TAU Request message initiated by UE during the TAU procedure (see clause 4.4.4.3 in TS24.301[9]). 
