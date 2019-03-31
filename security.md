@@ -138,4 +138,12 @@ the TAU Request message initiated by UE during the TAU procedure (see clause 4.4
 
 ###  Key hierarchy in E-UTRAN
 ![key_hierarchy](images/key_hierarchy.JPG)
-* The key hierarchy (see Figure 6.2-1) includes following keys: KeNB, KNASint, KNASenc, KUPenc, KRRCint and KRRCenc
+* The key hierarchy (see Figure 6.2-1) includes following keys: **KeNB**, **KNASint**, **KNASenc**, **KUPenc**, **KRRCint** and **KRRCenc**
+  - **KeNB** is a key derived by ME and MME from KASME or by ME and target eNB.
+* Keys for NAS traffic:
+  - **KNASint** is a key, which shall only be used for the protection of NAS traffic with a particular integrity algorithm
+This key is derived by ME and MME from KASME, as well as an identifier for the integrity algorithm using the
+KDF as specified in Annex A.
+  - **KNASenc** is a key, which shall only be used for the protection of NAS traffic with a particular encryption
+algorithm. This key is derived by ME and MME from KASME, as well as an identifier for the encryption
+algorithm using the KDF as specified in Annex A.
