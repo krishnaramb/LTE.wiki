@@ -62,13 +62,13 @@ requests and authentications towards the UE. (see TS 24.301 [9]).
 used by the UE in the initial NAS message, the MME may initiate further identity requests or send an authentication
 reject message towards the UE (see TS 24.301 [9]).
 
-* The following keys are shared between UE and HSS during EPS AKA procedure.
+* **The following keys are shared between UE and HSS during EPS AKA procedure.** :punch: :rose:
   - **K** is the permanent key stored on the USIM on a UICC and in the Authentication Centre AuC.
-  - **CK, IK** is the pair of keys derived in the AuC and on the USIM during an AKA run. CK, IK shall be handled
+  - **CK, IK** is the pair of keys derived in the **AuC** and on the **USIM** during an AKA run. CK, IK shall be handled
 differently depending on whether they are used in an EPS security context or a legacy security context, as
 described in subclause 6.1.2.
 
-* As a result of the authentication and key agreement, an intermediate key KASME shall be shared between UE and MME
+* As a result of the authentication and key agreement, _an intermediate key KASME shall be shared between UE and MME_ :revolving_hearts:
 i.e. the ASME for EPS.
 ![auth success](images/auth_succ.JPG)
 
