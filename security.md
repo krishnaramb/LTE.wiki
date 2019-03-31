@@ -172,3 +172,8 @@ using the KDF as specified in Annex A
 clause 7.2.8 using a KDF as specified in Annex A.
 ![identity_req](images/key_distribution.JPG)
 ![identity_req](images/key_distribution_me.JPG)
+* As the figures 6.2-2 and 6.2-3 show, :hibiscus:**the length of KASME, KeNB and NH is 256 bits**, **256-bit NAS, UP and RRC keys are
+always derived from KASME and KeNB respectively** :four_leaf_clover::cherry_blossom:
+* **In case the encryption or integrity algorithm used to protect NAS,
+UP or RRC requires a 128-bit key as input, the key is truncated and the 128 least significant bits are used**. Figures 6.2-2
+and 6.2-3 illustrate the truncation to 128 bits keys.
