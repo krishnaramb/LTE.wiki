@@ -29,10 +29,14 @@ links beside the eNB.
 ### Authentication and key agreement (AKA procedure) :rose::rose:
 * EPS AKA is the authentication and key agreement procedure that shall be used over E-UTRAN
 * **EPS AKA shall produce keying material forming a basis for user plane (UP), RRC, and NAS ciphering keys as well as
-RRC and NAS integrity protection keys.**
+RRC and NAS integrity protection keys.** :punch: :punch:
   - NOTE 2: Key derivation requirements of AS and NAS keys can be found in subclause 7.2.1.
-* The MME sends to the USIM via ME the random challenge RAND and an authentication token AUTN for network
-authentication from the selected authentication vector
+
+
+* **The MME sends to the USIM via ME the random challenge RAND and an authentication token AUTN for network
+authentication from the selected authentication vector** :gift_heart::hibiscus::four_leaf_clover:
+
+
 *  It also includes a KSIASME for the ME which will be used to
 identify the KASME (and further keys derived from the KASME) that results from the EPS AKA procedure.
 * At receipt of this message, the USIM shall verify the freshness of the authentication vector by checking whether AUTN
