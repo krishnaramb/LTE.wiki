@@ -8,11 +8,11 @@ defined for **NAS, RRC and UP ciphering:**
   - "0001" _128-EEA1 SNOW 3G based algorithm_
   - "0010" _128-EEA2 AES based algorithm_
 
-* UEs and eNBs shall implement EEA0, 128-EEA1 and 128-EEA2 for both RRC signalling ciphering and UP ciphering.
-* UEs and MMEs shall implement EEA0, 128-EEA1 and 128-EEA2 for NAS signalling ciphering.
+* **UEs and eNBs shall implement EEA0, 128-EEA1 and 128-EEA2 for both RRC signaling ciphering and UP ciphering** :heartpulse: :hibiscus::four_leaf_clover: as part of AS security.
+* **UEs and MMEs shall implement EEA0, 128-EEA1 and 128-EEA2 for NAS signaling ciphering.**:rose:
 * All NAS signaling messages except those explicitly listed in TS 24.301 [9] as exceptions shall be _integrity-protected_.
 * All RRC signaling messages except those explicitly listed in TS 36.331 [21] as exceptions shall be _integrity-protected_
-* **User plane packets between the eNB and the UE shall not be integrity protected on the Uu interface.**
+* **User plane packets between the eNB and the UE shall not be integrity protected on the Uu interface.** :punch::fire::revolving_hearts:
 
 ### Requirements for handling User plane data for the eNB
 - [x] It is eNB's task to cipher and decipher user plane packets between the Uu reference point and the S1/X2 reference
