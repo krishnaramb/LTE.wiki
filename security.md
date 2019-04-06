@@ -37,14 +37,19 @@ RRC and NAS integrity protection keys.** :punch: :punch:
 authentication from the selected authentication vector** :gift_heart::hibiscus::four_leaf_clover:
 
 
-*  It also includes a KSIASME for the ME which will be used to
-identify the KASME (and further keys derived from the KASME) that results from the EPS AKA procedure.
-* At receipt of this message, the USIM shall verify the freshness of the authentication vector by checking whether AUTN
-can be accepted as described in TS 33.102[4]. If so, the USIM computes a response RES.
-* USIM shall compute CK and IK which are sent to the ME.
+*  **It also includes a _KSIASME_ for the ME which will be used to
+identify the _KASME_ (and further keys derived from the KASME) that results from the _EPS AKA_ procedure.**
+
+* **At receipt of this message, the USIM shall verify the _freshness of the authentication vector_ :palm_tree::herb: by checking whether _AUTN_
+can be accepted as described in TS 33.102[4]**. **If so, the USIM computes a response _RES_**  
+
+
+* **USIM shall compute _CK_ and _IK_ which are sent to the ME**:gift_heart::four_leaf_clover:
+
 *  If the USIM computes a Kc (i.e. GPRS Kc) from CK and IK using conversion function c3
 as described in TS 33.102 [4], and sends it to the ME, then the ME shall ignore such GPRS Kc and not store the GPRS
 Kc on USIM or in ME.
+
 * If the verification fails, the USIM indicates to the ME the reason for failure and in the case of a
 synchronisation failure passes the AUTS parameter (see TS 33.102 [4]).
 * An ME accessing E-UTRAN shall check during authentication that the **"separation bit"** in the AMF field of AUTN is
