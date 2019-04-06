@@ -26,7 +26,7 @@ the Un interface between RN and DeNB.
 placed in a physically secured environment then the 'secure environment' may include other nodes and
 links beside the eNB.
 
-### :rose:Authentication and key agreement (AKA procedure) :rose:
+### Authentication and key agreement (AKA procedure) :rose::rose:
 * EPS AKA is the authentication and key agreement procedure that shall be used over E-UTRAN
 * **EPS AKA shall produce keying material forming a basis for user plane (UP), RRC, and NAS ciphering keys as well as
 RRC and NAS integrity protection keys.**
