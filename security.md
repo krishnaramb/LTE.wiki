@@ -33,7 +33,7 @@ RRC and NAS integrity protection keys.** :punch: :punch:
   - NOTE 2: Key derivation requirements of AS and NAS keys can be found in subclause 7.2.1.
 
 
-* **The MME sends to the USIM via ME the random challenge RAND and an authentication token AUTN for network
+* **The MME sends to the USIM via ME the _random challenge RAND and an authentication token AUTN_ for network
 authentication from the selected authentication vector** :gift_heart::hibiscus::four_leaf_clover:
 
 
